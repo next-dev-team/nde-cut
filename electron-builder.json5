@@ -1,0 +1,47 @@
+// @see - https://www.electron.build/configuration/configuration
+{
+  $schema: "https://raw.githubusercontent.com/electron-userland/electron-builder/master/packages/app-builder-lib/scheme.json",
+  appId: "com.nde.desktop",
+  asar: true,
+  productName: "NDE Desktop",
+  directories: {
+    output: "release/${version}",
+    buildResources: "build",
+  },
+  icon: "build/icon.png",
+  files: ["dist", "dist-electron", "package.json"],
+  asarUnpack: ["**/*.node"],
+  // Bundle FFmpeg binaries per-platform
+  extraResources: [
+    {
+      from: "bin/${os}-${arch}/",
+      to: "ffmpeg/",
+      filter: ["ffmpeg*", "ffprobe*"],
+    },
+  ],
+  mac: {
+    target: ["dmg"],
+    artifactName: "${productName}-Mac-${version}-Installer.${ext}",
+    // Support both Intel and Apple Silicon
+    arch: ["x64", "arm64"],
+  },
+  win: {
+    target: [
+      {
+        target: "nsis",
+        arch: ["x64"],
+      },
+    ],
+    artifactName: "${productName}-Windows-${version}-Setup.${ext}",
+  },
+  nsis: {
+    oneClick: false,
+    perMachine: false,
+    allowToChangeInstallationDirectory: true,
+    deleteAppDataOnUninstall: false,
+  },
+  linux: {
+    target: ["AppImage"],
+    artifactName: "${productName}-Linux-${version}.${ext}",
+  },
+}

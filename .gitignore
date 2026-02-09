@@ -1,0 +1,78 @@
+# Monorepo
+apps/*/credentials.json
+apps/*/build
+packages/*/build
+dist-darwin
+
+# Turborepo
+.turbo
+
+# Expo
+.expo
+android
+__generated__
+web-build
+expo-env.d.ts
+
+packages/experimental
+dist/
+build/
+coverage/
+**/coverage/
+# macOS
+.DS_Store
+
+# Node
+node_modules
+npm-debug.log
+yarn-error.log
+package-lock.json
+
+# Ruby
+.direnv
+
+# Emacs
+*~
+
+# Vim
+.*.swp
+.*.swo
+.*.swn
+.*.swm
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Xcode
+*.pbxuser
+!default.pbxuser
+*.xccheckout
+*.xcscmblueprint
+xcuserdata
+
+# Android Studio
+*.iml
+.gradle
+.idea/libraries
+.idea/workspace.xml
+.idea/gradle.xml
+.idea/misc.xml
+.idea/modules.xml
+.idea/vcs.xml
+
+# Eclipse
+.project
+.settings
+
+# VSCode
+.history/
+apps/electron/dist/RNR Docs-0.0.1-arm64.dmg
+
+.figma
+apps/mmo/tsconfig.node.tsbuildinfo
+
+/temp
+node-llama-cpp.json
+gguf/
+dist-electron
